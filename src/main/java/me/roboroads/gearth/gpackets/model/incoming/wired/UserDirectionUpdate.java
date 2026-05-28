@@ -27,8 +27,8 @@ public class UserDirectionUpdate extends WiredMovement {
     }
 
     @Override
-    public void appendPacket(HPacket packet) {
-        super.appendPacket(packet);
+    public void appendToPacket(HPacket packet) {
+        super.appendToPacket(packet);
         packet.appendInt(userIndex);
         packet.appendInt(bodyDirection != null ? bodyDirection.value() : -1);
         packet.appendInt(headDirection != null ? headDirection.value() : -1);

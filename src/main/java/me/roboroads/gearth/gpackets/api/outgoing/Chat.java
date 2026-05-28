@@ -10,14 +10,14 @@ import lombok.extern.jackson.Jacksonized;
 import me.roboroads.gearth.gpackets.model.enums.ChatBarStyle;
 import me.roboroads.gearth.gpackets.util.JsonUtils;
 import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
-import me.roboroads.gearth.gpackets.util.interfaces.Packet;
+import me.roboroads.gearth.gpackets.util.interfaces.PacketCreator;
 
 @Data
 @Builder
 @Jacksonized
 @NoArgsConstructor
 @AllArgsConstructor
-public class Chat implements Packet, JsonSerializable {
+public class Chat implements PacketCreator, JsonSerializable {
     public static final String HEADER = "Chat";
 
     private String text;

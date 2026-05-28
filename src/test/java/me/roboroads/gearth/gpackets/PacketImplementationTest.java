@@ -1,7 +1,7 @@
 package me.roboroads.gearth.gpackets;
 
 import gearth.protocol.HPacket;
-import me.roboroads.gearth.gpackets.util.interfaces.Packet;
+import me.roboroads.gearth.gpackets.util.interfaces.PacketCreator;
 
 import org.junit.jupiter.api.Test;
 import org.reflections.Reflections;
@@ -17,11 +17,11 @@ public class PacketImplementationTest {
     @Test
     public void verifyPacketImplementations() {
         Reflections reflections = new Reflections("me.roboroads.gearth.gpackets");
-        Set<Class<? extends Packet>> packetClasses = reflections.getSubTypesOf(Packet.class);
+        Set<Class<? extends PacketCreator>> packetClasses = reflections.getSubTypesOf(PacketCreator.class);
 
         assertFalse(packetClasses.isEmpty(), "No Packet implementations found! Check scan package.");
 
-        for (Class<? extends Packet> clazz : packetClasses) {
+        for (Class<? extends PacketCreator> clazz : packetClasses) {
             // Skip interfaces and abstract classes
             if (clazz.isInterface() || Modifier.isAbstract(clazz.getModifiers())) {
                 continue;

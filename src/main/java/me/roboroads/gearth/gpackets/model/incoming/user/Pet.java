@@ -48,8 +48,8 @@ public class Pet extends User {
     }
 
     @Override
-    public void appendPacket(HPacket packet) {
-        super.appendPacket(packet);
+    public void appendToPacket(HPacket packet) {
+        super.appendToPacket(packet);
         packet.appendInt(subType);
         packet.appendInt(ownerId);
         packet.appendString(ownerName);

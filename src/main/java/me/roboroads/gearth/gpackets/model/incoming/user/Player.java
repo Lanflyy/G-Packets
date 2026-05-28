@@ -39,8 +39,8 @@ public class Player extends User {
     }
 
     @Override
-    public void appendPacket(HPacket packet) {
-        super.appendPacket(packet);
+    public void appendToPacket(HPacket packet) {
+        super.appendToPacket(packet);
         packet.appendString(sex != null ? sex.code() : "");
         packet.appendInt(groupId);
         packet.appendInt(groupStatus);

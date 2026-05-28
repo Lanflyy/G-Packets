@@ -9,14 +9,14 @@ import me.roboroads.gearth.gpackets.model.incoming.user.User;
 import me.roboroads.gearth.gpackets.util.JsonUtils;
 import me.roboroads.gearth.gpackets.util.Utils;
 import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
-import me.roboroads.gearth.gpackets.util.interfaces.Packet;
+import me.roboroads.gearth.gpackets.util.interfaces.PacketCreator;
 
 import java.util.List;
 
 @Data
 @Builder
 @Jacksonized
-public class Users implements Packet, JsonSerializable {
+public class Users implements PacketCreator, JsonSerializable {
     public static final String HEADER = "Users";
 
     List<User> users;
@@ -36,7 +36,7 @@ public class Users implements Packet, JsonSerializable {
 
         packet.appendInt(users.size());
         for (User user : users) {
-            user.appendPacket(packet);
+            user.appendToPacket(packet);
         }
 
         return packet;

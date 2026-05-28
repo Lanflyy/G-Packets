@@ -11,7 +11,7 @@ import me.roboroads.gearth.gpackets.model.enums.Gender;
 import me.roboroads.gearth.gpackets.model.enums.UserType;
 import me.roboroads.gearth.gpackets.util.Utils;
 import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
-import me.roboroads.gearth.gpackets.util.interfaces.SubPacket;
+import me.roboroads.gearth.gpackets.util.interfaces.PacketAppender;
 
 import java.util.Collections;
 import java.util.List;
@@ -24,7 +24,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @SuperBuilder
-public abstract class User implements SubPacket, JsonSerializable {
+public abstract class User implements PacketAppender, JsonSerializable {
     private Integer id;
     private String name;
     private String custom;
@@ -93,7 +93,8 @@ public abstract class User implements SubPacket, JsonSerializable {
         }
     }
 
-    public void appendPacket(HPacket packet) {
+    @Override
+    public void appendToPacket(HPacket packet) {
         packet.appendInt(id);
         packet.appendString(name);
         packet.appendString(custom);

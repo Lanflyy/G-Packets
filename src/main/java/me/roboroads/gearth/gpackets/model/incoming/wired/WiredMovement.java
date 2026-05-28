@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 import me.roboroads.gearth.gpackets.model.enums.WiredMovementType;
 import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
-import me.roboroads.gearth.gpackets.util.interfaces.SubPacket;
+import me.roboroads.gearth.gpackets.util.interfaces.PacketAppender;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "movementType", visible = true)
 @JsonSubTypes({
@@ -22,7 +22,7 @@ import me.roboroads.gearth.gpackets.util.interfaces.SubPacket;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public abstract class WiredMovement implements SubPacket, JsonSerializable {
+public abstract class WiredMovement implements PacketAppender, JsonSerializable {
     private WiredMovementType movementType;
 
     public static WiredMovement fromPacket(HPacket packet) {
@@ -47,7 +47,7 @@ public abstract class WiredMovement implements SubPacket, JsonSerializable {
     }
 
     @Override
-    public void appendPacket(HPacket packet) {
+    public void appendToPacket(HPacket packet) {
         packet.appendInt(movementType != null ? movementType.value() : -1);
     }
 }

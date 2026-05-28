@@ -52,8 +52,8 @@ public class UserMove extends WiredMovement {
     }
 
     @Override
-    public void appendPacket(HPacket packet) {
-        super.appendPacket(packet);
+    public void appendToPacket(HPacket packet) {
+        super.appendToPacket(packet);
         packet.appendInt(sourceX);
         packet.appendInt(sourceY);
         packet.appendInt(targetX);
