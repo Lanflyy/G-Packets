@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.incoming.sub.user;
+package me.roboroads.gearth.gpackets.model.incoming.user;
 
 import gearth.protocol.HPacket;
 import lombok.Data;
@@ -7,7 +7,7 @@ import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 import me.roboroads.gearth.gpackets.model.enums.Direction;
 import me.roboroads.gearth.gpackets.model.enums.UserType;
-import me.roboroads.gearth.gpackets.support.Json;
+import me.roboroads.gearth.gpackets.util.JsonUtils;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -44,7 +44,7 @@ public class Pet extends User {
     }
 
     public static Pet fromJson(String json) {
-        return Json.parse(Pet.class, json);
+        return JsonUtils.parse(Pet.class, json);
     }
 
     @Override

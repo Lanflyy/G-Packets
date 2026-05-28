@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.incoming.sub.wired;
+package me.roboroads.gearth.gpackets.model.incoming.wired;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -8,8 +8,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 import me.roboroads.gearth.gpackets.model.enums.WiredMovementType;
-import me.roboroads.gearth.gpackets.support.JsonSerializable;
-import me.roboroads.gearth.gpackets.support.SubPacket;
+import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
+import me.roboroads.gearth.gpackets.util.interfaces.SubPacket;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "movementType", visible = true)
 @JsonSubTypes({

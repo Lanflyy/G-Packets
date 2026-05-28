@@ -1,15 +1,15 @@
-package me.roboroads.gearth.gpackets.incoming;
+package me.roboroads.gearth.gpackets.model.incoming;
 
 import gearth.protocol.HMessage;
 import gearth.protocol.HPacket;
 import lombok.Builder;
 import lombok.Data;
 import lombok.extern.jackson.Jacksonized;
-import me.roboroads.gearth.gpackets.incoming.sub.user.User;
-import me.roboroads.gearth.gpackets.support.Json;
-import me.roboroads.gearth.gpackets.support.JsonSerializable;
-import me.roboroads.gearth.gpackets.support.Packet;
-import me.roboroads.gearth.gpackets.support.Utils;
+import me.roboroads.gearth.gpackets.model.incoming.user.User;
+import me.roboroads.gearth.gpackets.util.JsonUtils;
+import me.roboroads.gearth.gpackets.util.Utils;
+import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
+import me.roboroads.gearth.gpackets.util.interfaces.Packet;
 
 import java.util.List;
 
@@ -28,7 +28,7 @@ public class Users implements Packet, JsonSerializable {
     }
 
     public static Users fromJson(String json) {
-        return Json.parse(Users.class, json);
+        return JsonUtils.parse(Users.class, json);
     }
 
     public HPacket toPacket() {

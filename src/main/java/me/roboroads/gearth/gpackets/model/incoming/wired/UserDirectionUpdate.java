@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.incoming.sub.wired;
+package me.roboroads.gearth.gpackets.model.incoming.wired;
 
 import gearth.protocol.HPacket;
 import lombok.Data;

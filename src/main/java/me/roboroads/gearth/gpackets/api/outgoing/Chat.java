@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.outgoing;
+package me.roboroads.gearth.gpackets.api.outgoing;
 
 import gearth.protocol.HMessage;
 import gearth.protocol.HPacket;
@@ -8,9 +8,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.extern.jackson.Jacksonized;
 import me.roboroads.gearth.gpackets.model.enums.ChatBarStyle;
-import me.roboroads.gearth.gpackets.support.Json;
-import me.roboroads.gearth.gpackets.support.JsonSerializable;
-import me.roboroads.gearth.gpackets.support.Packet;
+import me.roboroads.gearth.gpackets.util.JsonUtils;
+import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
+import me.roboroads.gearth.gpackets.util.interfaces.Packet;
 
 @Data
 @Builder
@@ -34,7 +34,7 @@ public class Chat implements Packet, JsonSerializable {
     }
 
     public static Chat fromJson(String json) {
-        return Json.parse(Chat.class, json);
+        return JsonUtils.parse(Chat.class, json);
     }
 
     @Override

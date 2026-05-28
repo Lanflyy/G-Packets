@@ -1,16 +1,16 @@
-package me.roboroads.gearth.gpackets.support;
+package me.roboroads.gearth.gpackets.util;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-public final class Json {
+public final class JsonUtils {
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     static {
         MAPPER.findAndRegisterModules();
     }
 
-    private Json() {
+    private JsonUtils() {
     }
 
     public static String stringify(Object self) {

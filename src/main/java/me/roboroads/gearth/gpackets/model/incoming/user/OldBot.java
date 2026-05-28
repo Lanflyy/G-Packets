@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.incoming.sub.user;
+package me.roboroads.gearth.gpackets.model.incoming.user;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -6,7 +6,7 @@ import lombok.experimental.SuperBuilder;
 import lombok.extern.jackson.Jacksonized;
 import me.roboroads.gearth.gpackets.model.enums.Direction;
 import me.roboroads.gearth.gpackets.model.enums.UserType;
-import me.roboroads.gearth.gpackets.support.Json;
+import me.roboroads.gearth.gpackets.util.JsonUtils;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -18,6 +18,6 @@ public class OldBot extends User {
     }
 
     public static OldBot fromJson(String json) {
-        return Json.parse(OldBot.class, json);
+        return JsonUtils.parse(OldBot.class, json);
     }
 }

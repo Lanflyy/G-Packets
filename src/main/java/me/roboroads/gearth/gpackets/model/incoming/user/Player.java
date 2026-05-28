@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.incoming.sub.user;
+package me.roboroads.gearth.gpackets.model.incoming.user;
 
 import gearth.protocol.HPacket;
 import lombok.Data;
@@ -8,7 +8,7 @@ import lombok.extern.jackson.Jacksonized;
 import me.roboroads.gearth.gpackets.model.enums.Direction;
 import me.roboroads.gearth.gpackets.model.enums.Gender;
 import me.roboroads.gearth.gpackets.model.enums.UserType;
-import me.roboroads.gearth.gpackets.support.Json;
+import me.roboroads.gearth.gpackets.util.JsonUtils;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -35,7 +35,7 @@ public class Player extends User {
     }
 
     public static Player fromJson(String json) {
-        return Json.parse(Player.class, json);
+        return JsonUtils.parse(Player.class, json);
     }
 
     @Override

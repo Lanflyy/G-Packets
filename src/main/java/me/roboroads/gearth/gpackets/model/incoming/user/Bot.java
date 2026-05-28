@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.incoming.sub.user;
+package me.roboroads.gearth.gpackets.model.incoming.user;
 
 import gearth.protocol.HPacket;
 import lombok.Data;
@@ -8,7 +8,7 @@ import lombok.extern.jackson.Jacksonized;
 import me.roboroads.gearth.gpackets.model.enums.Direction;
 import me.roboroads.gearth.gpackets.model.enums.Gender;
 import me.roboroads.gearth.gpackets.model.enums.UserType;
-import me.roboroads.gearth.gpackets.support.Json;
+import me.roboroads.gearth.gpackets.util.JsonUtils;
 
 import java.util.List;
 
@@ -31,7 +31,7 @@ public class Bot extends User {
     }
 
     public static Bot fromJson(String json) {
-        return Json.parse(Bot.class, json);
+        return JsonUtils.parse(Bot.class, json);
     }
 
     @Override

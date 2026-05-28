@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.support;
+package me.roboroads.gearth.gpackets.util;
 
 import gearth.protocol.HPacket;
 import lombok.experimental.UtilityClass;

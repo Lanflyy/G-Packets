@@ -1,7 +1,8 @@
 package me.roboroads.gearth.gpackets;
 
 import gearth.protocol.HPacket;
-import me.roboroads.gearth.gpackets.support.Packet;
+import me.roboroads.gearth.gpackets.util.interfaces.Packet;
+
 import org.junit.jupiter.api.Test;
 import org.reflections.Reflections;
 

@@ -1,4 +1,4 @@
-package me.roboroads.gearth.gpackets.incoming.sub.user;
+package me.roboroads.gearth.gpackets.model.incoming.user;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -9,9 +9,9 @@ import lombok.experimental.SuperBuilder;
 import me.roboroads.gearth.gpackets.model.enums.Direction;
 import me.roboroads.gearth.gpackets.model.enums.Gender;
 import me.roboroads.gearth.gpackets.model.enums.UserType;
-import me.roboroads.gearth.gpackets.support.JsonSerializable;
-import me.roboroads.gearth.gpackets.support.SubPacket;
-import me.roboroads.gearth.gpackets.support.Utils;
+import me.roboroads.gearth.gpackets.util.Utils;
+import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
+import me.roboroads.gearth.gpackets.util.interfaces.SubPacket;
 
 import java.util.Collections;
 import java.util.List;

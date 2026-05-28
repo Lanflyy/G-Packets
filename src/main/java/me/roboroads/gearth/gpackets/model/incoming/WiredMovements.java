@@ -1,15 +1,15 @@
-package me.roboroads.gearth.gpackets.incoming;
+package me.roboroads.gearth.gpackets.model.incoming;
 
 import gearth.protocol.HMessage;
 import gearth.protocol.HPacket;
 import lombok.Builder;
 import lombok.Data;
 import lombok.extern.jackson.Jacksonized;
-import me.roboroads.gearth.gpackets.incoming.sub.wired.WiredMovement;
-import me.roboroads.gearth.gpackets.support.Json;
-import me.roboroads.gearth.gpackets.support.JsonSerializable;
-import me.roboroads.gearth.gpackets.support.Packet;
-import me.roboroads.gearth.gpackets.support.Utils;
+import me.roboroads.gearth.gpackets.model.incoming.wired.WiredMovement;
+import me.roboroads.gearth.gpackets.util.JsonUtils;
+import me.roboroads.gearth.gpackets.util.Utils;
+import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
+import me.roboroads.gearth.gpackets.util.interfaces.Packet;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public class WiredMovements implements Packet, JsonSerializable {
     }
 
     public static WiredMovements fromJson(String json) {
-        return Json.parse(WiredMovements.class, json);
+        return JsonUtils.parse(WiredMovements.class, json);
     }
 
     @Override
