@@ -22,8 +22,9 @@ public class Player extends User {
     private String swimFigure;
     private Integer achievementScore;
     private Boolean isModerator;
+    private Integer badgeRank;
 
-    public Player(Integer id, String name, String custom, String figure, Integer roomIndex, Integer x, Integer y, String z, Direction dir, UserType type, Gender sex, Integer groupId, Integer groupStatus, String groupName, String swimFigure, Integer achievementScore, Boolean isModerator) {
+    public Player(Integer id, String name, String custom, String figure, Integer roomIndex, Integer x, Integer y, String z, Direction dir, UserType type, Gender sex, Integer groupId, Integer groupStatus, String groupName, String swimFigure, Integer achievementScore, Boolean isModerator, Integer badgeRank) {
         super(id, name, custom, figure, roomIndex, x, y, z, dir, type);
         this.sex = sex;
         this.groupId = groupId;
@@ -32,6 +33,7 @@ public class Player extends User {
         this.swimFigure = swimFigure;
         this.achievementScore = achievementScore;
         this.isModerator = isModerator;
+        this.badgeRank = badgeRank;
     }
 
     public static Player fromJson(String json) {
@@ -48,5 +50,6 @@ public class Player extends User {
         packet.appendString(swimFigure);
         packet.appendInt(achievementScore);
         packet.appendBoolean(isModerator);
+        packet.appendInt(badgeRank);
     }
 }

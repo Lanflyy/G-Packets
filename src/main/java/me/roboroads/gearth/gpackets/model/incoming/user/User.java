@@ -61,7 +61,8 @@ public abstract class User implements PacketAppender, JsonSerializable {
                 String swimFigure = packet.readString();
                 Integer achievementScore = packet.readInteger();
                 Boolean isModerator = packet.readBoolean();
-                return new Player(id, name, custom, figure, roomIndex, x, y, z, dir, type, Gender.fromCode(sex), groupId, groupStatus, groupName, swimFigure, achievementScore, isModerator);
+                Integer badgeRank = packet.readInteger();
+                return new Player(id, name, custom, figure, roomIndex, x, y, z, dir, type, Gender.fromCode(sex), groupId, groupStatus, groupName, swimFigure, achievementScore, isModerator, badgeRank);
             }
             case PET: {
                 Integer subType = packet.readInteger();
