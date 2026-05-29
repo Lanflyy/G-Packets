@@ -6,6 +6,7 @@ import me.roboroads.gearth.gpackets.util.interfaces.PacketCreator;
 import org.junit.jupiter.api.Test;
 import org.reflections.Reflections;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Set;
@@ -47,17 +48,6 @@ public class PacketImplementationTest {
                         "Method fromJson in " + clazz.getName() + " must return " + clazz.getSimpleName() + " (or subtype), but returns " + fromJson.getReturnType().getSimpleName());
             } catch (NoSuchMethodException e) {
                 fail("Class " + clazz.getName() + " must implement static method: public static " + clazz.getSimpleName() + " fromJson(String json)");
-            }
-
-            // Check HEADER field
-            try {
-                java.lang.reflect.Field headerField = clazz.getDeclaredField("HEADER");
-                assertTrue(Modifier.isPublic(headerField.getModifiers()), "HEADER field in " + clazz.getName() + " must be public");
-                assertTrue(Modifier.isStatic(headerField.getModifiers()), "HEADER field in " + clazz.getName() + " must be static");
-                assertTrue(Modifier.isFinal(headerField.getModifiers()), "HEADER field in " + clazz.getName() + " must be final");
-                assertEquals(String.class, headerField.getType(), "HEADER field in " + clazz.getName() + " must be of type String");
-            } catch (NoSuchFieldException e) {
-                fail("Class " + clazz.getName() + " must have a public static final String HEADER field");
             }
         }
     }

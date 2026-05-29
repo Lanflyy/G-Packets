@@ -5,6 +5,7 @@ import gearth.protocol.HPacket;
 import lombok.Builder;
 import lombok.Data;
 import lombok.extern.jackson.Jacksonized;
+import me.roboroads.gearth.gpackets.api.Headers;
 import me.roboroads.gearth.gpackets.model.incoming.wired.WiredMovement;
 import me.roboroads.gearth.gpackets.util.JsonUtils;
 import me.roboroads.gearth.gpackets.util.Utils;
@@ -17,8 +18,6 @@ import java.util.List;
 @Builder
 @Jacksonized
 public class WiredMovements implements PacketCreator, JsonSerializable {
-    public static final String HEADER = "WiredMovements";
-
     List<WiredMovement> movements;
 
     public static WiredMovements fromPacket(HPacket packet) {
@@ -31,7 +30,7 @@ public class WiredMovements implements PacketCreator, JsonSerializable {
 
     @Override
     public HPacket toPacket() {
-        HPacket packet = new HPacket(HEADER, HMessage.Direction.TOCLIENT);
+        HPacket packet = new HPacket(getHeader().headerName(), HMessage.Direction.TOCLIENT);
         packet.appendInt(movements != null ? movements.size() : 0);
         if (movements != null) {
             for (WiredMovement movement : movements) {
@@ -40,4 +39,9 @@ public class WiredMovements implements PacketCreator, JsonSerializable {
         }
         return packet;
     }
+
+	@Override
+	public Headers getHeader() {
+		return Headers.WIRED_MOVEMENTS;
+	}
 }

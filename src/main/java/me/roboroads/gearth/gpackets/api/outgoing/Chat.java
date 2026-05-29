@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.extern.jackson.Jacksonized;
+import me.roboroads.gearth.gpackets.api.Headers;
 import me.roboroads.gearth.gpackets.model.enums.ChatBarStyle;
 import me.roboroads.gearth.gpackets.util.JsonUtils;
 import me.roboroads.gearth.gpackets.util.interfaces.JsonSerializable;
@@ -18,8 +19,6 @@ import me.roboroads.gearth.gpackets.util.interfaces.PacketCreator;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Chat implements PacketCreator, JsonSerializable {
-    public static final String HEADER = "Chat";
-
     private String text;
     private ChatBarStyle style;
     @Builder.Default
@@ -39,10 +38,15 @@ public class Chat implements PacketCreator, JsonSerializable {
 
     @Override
     public HPacket toPacket() {
-        HPacket packet = new HPacket(HEADER, HMessage.Direction.TOSERVER);
+        HPacket packet = new HPacket(getHeader().headerName(), HMessage.Direction.TOSERVER);
         packet.appendString(text);
         packet.appendInt(style != null ? style.value() : 0);
         packet.appendInt(trackingId);
         return packet;
     }
+
+	@Override
+	public Headers getHeader() {
+		return Headers.CHAT;
+	}
 }
